@@ -1,0 +1,99 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Azure Architecture Diagram API",
+    "description": "Generates editable Azure architecture diagrams (PNG and draw.io) from plain text descriptions.",
+    "version": "5.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://diagram-api.yellowdune-01c84401.eastus.azurecontainerapps.io",
+      "description": "Production Container App"
+    }
+  ],
+  "paths": {
+    "/chat": {
+      "post": {
+        "operationId": "Chat",
+        "summary": "Generate an architecture diagram from a plain text description",
+        "description": "Send a plain English architecture description. Returns a conversational message with download links for PNG and draw.io files. Pass the customer's message as-is.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["message"],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "description": "The user's message describing their architecture"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Optional diagram name (no spaces). Defaults to 'architecture'.",
+                    "default": "architecture"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Response with diagram links or conversational reply",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "description": "Conversational reply with component list, download links, and options for changes."
+                    },
+                    "architecture_json": {
+                      "type": "string",
+                      "description": "The parsed architecture as a JSON string."
+                    },
+                    "png_url": {
+                      "type": "string",
+                      "description": "Direct download URL for the PNG diagram image."
+                    },
+                    "drawio_url": {
+                      "type": "string",
+                      "description": "Direct download URL for the editable draw.io file."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthCheck",
+        "summary": "Health check",
+        "description": "Returns the health status of the API.",
+        "responses": {
+          "200": {
+            "description": "API is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

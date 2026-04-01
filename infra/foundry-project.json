@@ -1,0 +1,11 @@
+{
+  "location": "eastus",
+  "identity": {
+    "type": "SystemAssigned"
+  },
+  "kind": "AIProject",
+  "properties": {
+    "friendlyName": "Architecture Diagram Agent",
+    "displayName": "Architecture Diagram Agent"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "AIServices",
+  "location": "eastus",
+  "sku": {
+    "name": "S0"
+  },
+  "identity": {
+    "type": "SystemAssigned"
+  },
+  "properties": {
+    "customSubDomainName": "ai-foundry-archdiag",
+    "allowProjectManagement": true,
+    "publicNetworkAccess": "Enabled"
+  }
+}
